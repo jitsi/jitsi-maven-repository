@@ -3,7 +3,7 @@
   <groupId>org.jitsi.desktop</groupId>
   <artifactId>jitsi-sparkle</artifactId>
   <versioning>
-    <release>2.14.f691bfb7f</release>
+    <release>2.14.ac9d49b2e</release>
     <versions>
       <version>2.14.32d80945a</version>
       <version>2.14.caac5f877</version>
@@ -65,7 +65,8 @@
       <version>2.14.52cc923bf</version>
       <version>2.14.256cbce7c</version>
       <version>2.14.f691bfb7f</version>
+      <version>2.14.ac9d49b2e</version>
     </versions>
-    <lastUpdated>20261118043613</lastUpdated>
+    <lastUpdated>20261204144609</lastUpdated>
   </versioning>
 </metadata>
