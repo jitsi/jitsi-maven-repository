@@ -3,8 +3,8 @@
   <groupId>com.facebook.react</groupId>
   <artifactId>react-native-video</artifactId>
   <versioning>
-    <latest>6.19.1-jitsi-24864840</latest>
-    <release>6.19.1-jitsi-24864840</release>
+    <latest>6.19.1-jitsi-25010419</latest>
+    <release>6.19.1-jitsi-25010419</release>
     <versions>
       <version>5.1.1-jitsi-8255293</version>
       <version>5.1.1-jitsi-8429843</version>
@@ -93,7 +93,8 @@
       <version>6.19.1-jitsi-24705902</version>
       <version>6.19.1-jitsi-24854258</version>
       <version>6.19.1-jitsi-24864840</version>
+      <version>6.19.1-jitsi-25010419</version>
     </versions>
-    <lastUpdated>20261117200023</lastUpdated>
+    <lastUpdated>20261204162336</lastUpdated>
   </versioning>
 </metadata>
