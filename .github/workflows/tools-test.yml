@@ -1,0 +1,32 @@
+name: Test the tools
+
+on:
+  pull_request:
+    paths:
+      - 'tools/**'
+      - '.github/workflows/tools-test.yml'
+  push:
+    branches:
+      - master
+    paths:
+      - 'tools/**'
+      - '.github/workflows/tools-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            /tools/
+            /.github/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Run the tests
+        run: python3 -m unittest discover -s tools -p 'test_*.py' -v
