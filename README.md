@@ -46,6 +46,8 @@ The restructure kept these versions:
 - All releases of the Jitsi fork of Smack (`org.igniterealtime.smack`).
 - The versions that the default branches and the recent release tags of the Jitsi
   Java projects use, and their dependencies.
+- One old snapshot in `snapshots/`, because jigasi uses it:
+  `org.jitsi:jitsi-webrtcvadwrapper:1.0-20200414.144800-2`.
 
 ## Rules for publishing
 

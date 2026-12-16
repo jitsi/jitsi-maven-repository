@@ -5,8 +5,7 @@ An artifact directory is a directory that holds version directories, where a
 version directory holds a file <artifactId>-<version>.pom.
 
 For each artifact directory, the script:
-  - reads the old maven-metadata.xml, if there is one, to keep the order of the versions,
-  - lists only the versions that exist on disk,
+  - lists the versions that exist on disk, in version order (see VersionKey),
   - writes maven-metadata.xml with <latest>, <release>, <versions> and <lastUpdated>,
   - writes the .md5, .sha1, .sha256 and .sha512 files of maven-metadata.xml.
 
@@ -22,7 +21,6 @@ import os
 import re
 import sys
 import time
-import xml.etree.ElementTree as ET
 
 CACHE_FILES = re.compile(r'^(maven-metadata-.*|resolver-status\.properties|_remote\.repositories|.*\.lastUpdated)$')
 
@@ -33,14 +31,30 @@ def is_version_dir(artifact_dir, name):
     return os.path.isdir(d) and os.path.isfile(os.path.join(d, f'{a}-{name}.pom'))
 
 
-def old_order(meta_path):
-    if not os.path.isfile(meta_path):
-        return []
-    try:
-        root = ET.parse(meta_path).getroot()
-    except ET.ParseError:
-        return []
-    return [v.text.strip() for v in root.findall('./versioning/versions/version') if v.text]
+class VersionKey:
+    """Order versions like Maven does, close enough for the versions in this repo.
+
+    The version splits into number and letter tokens. Numbers compare as numbers.
+    A number is greater than a letter token. When one version runs out of tokens,
+    a following number makes the longer version greater (1.0 < 1.0.1), and a
+    following letter token makes it smaller (1.0-rc1 < 1.0).
+    """
+
+    def __init__(self, v):
+        self.t = [int(x) if x.isdigit() else x.lower() for x in re.findall(r'\d+|[A-Za-z]+', v)]
+
+    def __lt__(self, other):
+        for a, b in zip(self.t, other.t):
+            if a == b:
+                continue
+            if isinstance(a, int) != isinstance(b, int):
+                return isinstance(b, int)
+            return a < b
+        if len(self.t) == len(other.t):
+            return False
+        if len(self.t) < len(other.t):
+            return isinstance(other.t[len(self.t)], int)
+        return not isinstance(self.t[len(other.t)], int)
 
 
 def group_id(repo_root, artifact_dir):
@@ -54,9 +68,7 @@ def write_metadata(repo_root, artifact_dir, now):
     if not versions:
         return False
     meta = os.path.join(artifact_dir, 'maven-metadata.xml')
-    order = [v for v in old_order(meta) if v in versions]
-    rest = sorted(set(versions) - set(order), key=lambda v: os.path.getmtime(os.path.join(artifact_dir, v)))
-    ordered = order + rest
+    ordered = sorted(versions, key=lambda v: (VersionKey(v), v))
     releases = [v for v in ordered if not v.endswith('-SNAPSHOT')]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<metadata>',
              f'  <groupId>{group_id(repo_root, artifact_dir)}</groupId>',

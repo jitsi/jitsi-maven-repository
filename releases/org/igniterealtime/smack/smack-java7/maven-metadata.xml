@@ -3,15 +3,15 @@
   <groupId>org.igniterealtime.smack</groupId>
   <artifactId>smack-java7</artifactId>
   <versioning>
-    <latest>4.2.4-4fa73bd</latest>
-    <release>4.2.4-4fa73bd</release>
+    <latest>4.2.4-47d17fc</latest>
+    <release>4.2.4-47d17fc</release>
     <versions>
       <version>4.2.1-b3995a2</version>
       <version>4.2.2-b1c107f</version>
-      <version>4.2.4-47d17fc</version>
       <version>4.2.2-bc15cdc</version>
       <version>4.2.4-4fa73bd</version>
+      <version>4.2.4-47d17fc</version>
     </versions>
-    <lastUpdated>20261216154234</lastUpdated>
+    <lastUpdated>20261216163902</lastUpdated>
   </versioning>
 </metadata>
