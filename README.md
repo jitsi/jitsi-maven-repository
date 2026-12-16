@@ -64,8 +64,34 @@ A library publishes with the action `.github/actions/publish`. Its release job d
 
 1. Build and sign the release into a staging folder:
    `mvn -Drelease=true -DskipTests -DaltDeploymentRepository=staging::default::file://<folder> deploy`.
-2. Call the action with the staging folder, the client ID and the private key of the GitHub App
-   that can push to this repository, and `central: 'true'` or `'false'`.
+2. Check out `/tools/` and `/.github/actions/` of this repository at a pinned commit.
+3. Call the action by its local path, with the staging folder, the client ID and the private key
+   of the GitHub App that can push to this repository, and `central: 'true'` or `'false'`.
+
+Do not call the action as `jitsi/jitsi-maven-repository/.github/actions/publish@<sha>`. Then the
+runner downloads an archive of the whole repository, which is more than 2 GB.
+
+```yaml
+- uses: actions/checkout@<sha> # <tag>
+  with:
+    repository: jitsi/jitsi-maven-repository
+    ref: <commit of jitsi-maven-repository>
+    path: jitsi-maven-repository
+    filter: blob:none
+    sparse-checkout: |
+      /tools/
+      /.github/actions/
+    sparse-checkout-cone-mode: false
+    persist-credentials: false
+- uses: ./jitsi-maven-repository/.github/actions/publish
+  with:
+    staging-dir: ${{ runner.temp }}/staging
+    central: 'true'
+    client-id: ${{ vars.JMR_PUBLISH_CLIENT_ID }}
+    private-key: ${{ secrets.JMR_PUBLISH_PRIVATE_KEY }}
+```
+
+The action runs `tools/publish.py` from the same checkout, so the pinned commit covers the tools too.
 
 The action adds the version folders to `releases/` and pushes them to `master`. If `central` is
 `'true'`, it starts the workflow `central-sync.yml`.

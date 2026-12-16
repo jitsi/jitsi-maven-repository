@@ -2,7 +2,10 @@ name: Publish to jitsi-maven-repository
 description: >
   Add a staged Maven release to jitsi/jitsi-maven-repository. Optionally start
   the central-sync workflow of that repository, which uploads the same files to
-  Maven Central.
+  Maven Central. Do not call it as jitsi/jitsi-maven-repository/...@<sha>: then
+  the runner downloads the whole repository. Check out /tools/ and
+  /.github/actions/ of the repository at a pinned commit, and call the action
+  by its local path. See the README of the repository.
 
 inputs:
   staging-dir:
@@ -59,13 +62,15 @@ runs:
         # The clone holds the token in .git/config. Remove it when this step ends.
         trap 'cd / && rm -rf "$JMR"' EXIT
 
-        # Sparse checkout: the tools and the artifact folders of this release only.
+        # Sparse checkout: the artifact folders of this release only.
         POMS=$(cd "$STAGING" && find . -name '*.pom')
         ARTIFACT_LIST=$(echo "$POMS" | sed -n 's#^\./\(.*\)/[^/]*/[^/]*\.pom$#\1#p' | sort -u)
         mapfile -t ARTIFACTS <<< "$ARTIFACT_LIST"
         if [ -z "$ARTIFACT_LIST" ]; then echo "::error::No .pom file in $STAGING"; exit 1; fi
-        SPARSE=(/tools/)
+        SPARSE=()
         for a in "${ARTIFACTS[@]}"; do SPARSE+=("/releases/$a/"); done
+        # The tools come from the same commit as this action, not from master.
+        TOOLS=$(cd "$GITHUB_ACTION_PATH/../../../tools" && pwd)
 
         BOT_ID=$(GH_TOKEN="$TOKEN" gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id)
         AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
@@ -83,7 +88,7 @@ runs:
         for try in 1 2 3 4 5; do
           git fetch -q --depth 1 origin master
           git reset -q --hard origin/master
-          python3 -I tools/publish.py add "$STAGING" . "$LIST"
+          python3 -I "$TOOLS/publish.py" add "$STAGING" . "$LIST"
           CHANGES=$(git status --porcelain releases)
           if [ -z "$CHANGES" ]; then
             echo "All version folders are in jitsi-maven-repository already."

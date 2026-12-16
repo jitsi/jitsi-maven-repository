@@ -119,21 +119,27 @@ jobs:
           echo "Deployment $ID"
 
           # AUTOMATIC: Central validates the bundle, then publishes it.
-          # PUBLISHING means that validation passed. PUBLISHED means that the
-          # files are on Maven Central.
-          for i in $(seq 1 80); do
+          # PUBLISHING means that validation passed. It can still go to FAILED.
+          # PUBLISHED means that the files are on Maven Central.
+          STATE=
+          for i in $(seq 1 240); do
             sleep 15
             http 200 -X POST -H "$AUTH" "https://central.sonatype.com/api/v1/publisher/status?id=$ID" > /dev/null
             STATE=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["deploymentState"])' "$BODY")
             echo "State: $STATE"
             case "$STATE" in
-              PUBLISHING|PUBLISHED)
-                sed "s/^/Maven Central deployment $ID is $STATE: /" "$TODO" >> "$GITHUB_STEP_SUMMARY"
+              PUBLISHED)
+                sed "s/^/Published to Maven Central (deployment $ID): /" "$TODO" >> "$GITHUB_STEP_SUMMARY"
                 exit 0 ;;
               FAILED) echo "::error::Maven Central rejected deployment $ID"; cat "$BODY"; exit 1 ;;
             esac
           done
-          echo "::error::Deployment $ID did not pass validation in 20 minutes"
+          if [ "$STATE" = PUBLISHING ]; then
+            echo "::warning::Deployment $ID passed validation but is still PUBLISHING after 60 minutes. Check it in the Central Portal."
+            sed "s/^/Still PUBLISHING on Maven Central after 60 minutes (deployment $ID): /" "$TODO" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "::error::Deployment $ID is $STATE after 60 minutes"
           exit 1
 
       # A run that the publish action starts has no person to notify. An issue
