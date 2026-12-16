@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>org.jitsi.desktop</groupId>
+  <artifactId>service-customavatar</artifactId>
+  <versioning>
+    <latest>2.14.ac9d49b2e</latest>
+    <release>2.14.ac9d49b2e</release>
+    <versions>
+      <version>2.14.ac9d49b2e</version>
+    </versions>
+    <lastUpdated>20261216154234</lastUpdated>
+  </versioning>
+</metadata>

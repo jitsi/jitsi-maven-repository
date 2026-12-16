@@ -1,0 +1,209 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-resolver-minidns",
+    "version": "4.4.8-jitsi-7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "x5aihn5rpbhkxmb5unng5luhpa"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.minidns",
+          "module": "minidns-hla",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          }
+        },
+        {
+          "group": "org.jxmpp",
+          "module": "jxmpp-util-cache",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-resolver-minidns-4.4.8-jitsi-7.jar",
+          "url": "smack-resolver-minidns-4.4.8-jitsi-7.jar",
+          "size": 7664,
+          "sha512": "5c872b4aeb514918b240319f763ff6f2001e21cac353696f5ca9474a020d4734b3b5dd386c5f779693c0a6b0b1fb82f78930ed8237baa0c5f76184f2daa95813",
+          "sha256": "7b6134faf4838e51612ae37255b207facb56b68ba922698df2233ac8071927a2",
+          "sha1": "8792f7cf4cc516afc7b856c72ce25327a7dfe093",
+          "md5": "b4caa3a90d1020bcdc1ffea73f337ebb"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.minidns",
+          "module": "minidns-hla",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          }
+        },
+        {
+          "group": "org.jxmpp",
+          "module": "jxmpp-util-cache",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-resolver-minidns-4.4.8-jitsi-7.jar",
+          "url": "smack-resolver-minidns-4.4.8-jitsi-7.jar",
+          "size": 7664,
+          "sha512": "5c872b4aeb514918b240319f763ff6f2001e21cac353696f5ca9474a020d4734b3b5dd386c5f779693c0a6b0b1fb82f78930ed8237baa0c5f76184f2daa95813",
+          "sha256": "7b6134faf4838e51612ae37255b207facb56b68ba922698df2233ac8071927a2",
+          "sha1": "8792f7cf4cc516afc7b856c72ce25327a7dfe093",
+          "md5": "b4caa3a90d1020bcdc1ffea73f337ebb"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-resolver-minidns",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-resolver-minidns-4.4.8-jitsi-7-test-fixtures.jar",
+          "url": "smack-resolver-minidns-4.4.8-jitsi-7-test-fixtures.jar",
+          "size": 261,
+          "sha512": "ac782f1ea265ceab8c311cf12f63100e288b3add8a030478fca66502fd3e65dcc2d63d5a2fd83c5ab6d2f2c53e8b3780e6e9de9756acac648e68cef0c310758b",
+          "sha256": "4ce0c323cc63c80b3559ba2fbd48250d0cc8e1eeb8ebbed8091cace626996e2d",
+          "sha1": "6ed378d5006365f4bb369061aa5a1184924a32d3",
+          "md5": "691810724509c11686e3215664ad5422"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-resolver-minidns-test-fixtures",
+          "version": "4.4.8-jitsi-7"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-resolver-minidns",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-resolver-minidns-4.4.8-jitsi-7-test-fixtures.jar",
+          "url": "smack-resolver-minidns-4.4.8-jitsi-7-test-fixtures.jar",
+          "size": 261,
+          "sha512": "ac782f1ea265ceab8c311cf12f63100e288b3add8a030478fca66502fd3e65dcc2d63d5a2fd83c5ab6d2f2c53e8b3780e6e9de9756acac648e68cef0c310758b",
+          "sha256": "4ce0c323cc63c80b3559ba2fbd48250d0cc8e1eeb8ebbed8091cace626996e2d",
+          "sha1": "6ed378d5006365f4bb369061aa5a1184924a32d3",
+          "md5": "691810724509c11686e3215664ad5422"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-resolver-minidns-test-fixtures",
+          "version": "4.4.8-jitsi-7"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-tcp",
+    "version": "4.4.8-jitsi-7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "x5aihn5rpbhkxmb5unng5luhpa"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-streammanagement",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-tcp-4.4.8-jitsi-7.jar",
+          "url": "smack-tcp-4.4.8-jitsi-7.jar",
+          "size": 100108,
+          "sha512": "e6e77cc260ef3ce1174ec2e39e3c7dbc74e076897a5038124e67311ebf0c6ab0c0c0cd8757134b38c45fe157a97fec4519bf4e805c4c80c5178eb9dd2e27164c",
+          "sha256": "381c906fd03df7395a45fab884481bf7ad06cfabfea8d593abd605595ecb8e57",
+          "sha1": "82a345b502f9964053de8e63e9c1b8ab1bb90e3b",
+          "md5": "bd2daafb295928757d75d063e56c7b8d"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-streammanagement",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-tcp-4.4.8-jitsi-7.jar",
+          "url": "smack-tcp-4.4.8-jitsi-7.jar",
+          "size": 100108,
+          "sha512": "e6e77cc260ef3ce1174ec2e39e3c7dbc74e076897a5038124e67311ebf0c6ab0c0c0cd8757134b38c45fe157a97fec4519bf4e805c4c80c5178eb9dd2e27164c",
+          "sha256": "381c906fd03df7395a45fab884481bf7ad06cfabfea8d593abd605595ecb8e57",
+          "sha1": "82a345b502f9964053de8e63e9c1b8ab1bb90e3b",
+          "md5": "bd2daafb295928757d75d063e56c7b8d"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-tcp",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          },
+          "requestedCapabilities": [
+            {
+              "group": "org.igniterealtime.smack",
+              "name": "smack-core-test-fixtures",
+              "version": "4.4.8-jitsi-7"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-tcp-4.4.8-jitsi-7-test-fixtures.jar",
+          "url": "smack-tcp-4.4.8-jitsi-7-test-fixtures.jar",
+          "size": 261,
+          "sha512": "b322ae6539e9a0a53a5c99ae492f6b227f44dd65b351cbe0aafb6e36cbea08f628781dfb50f1a460dd1718ff3a0985f38b9b443a67e2813c373a53313dfdc105",
+          "sha256": "e01de387d4b6170afd97882ad657d260444835a89ffa9c87748787c2a32f479a",
+          "sha1": "504fbed3ed2d0a175fedaf31ec07fd0562bbc09f",
+          "md5": "8580a59000136e56bc1b8eb0cf4f9cee"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-tcp-test-fixtures",
+          "version": "4.4.8-jitsi-7"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-tcp",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          },
+          "requestedCapabilities": [
+            {
+              "group": "org.igniterealtime.smack",
+              "name": "smack-core-test-fixtures",
+              "version": "4.4.8-jitsi-7"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-tcp-4.4.8-jitsi-7-test-fixtures.jar",
+          "url": "smack-tcp-4.4.8-jitsi-7-test-fixtures.jar",
+          "size": 261,
+          "sha512": "b322ae6539e9a0a53a5c99ae492f6b227f44dd65b351cbe0aafb6e36cbea08f628781dfb50f1a460dd1718ff3a0985f38b9b443a67e2813c373a53313dfdc105",
+          "sha256": "e01de387d4b6170afd97882ad657d260444835a89ffa9c87748787c2a32f479a",
+          "sha1": "504fbed3ed2d0a175fedaf31ec07fd0562bbc09f",
+          "md5": "8580a59000136e56bc1b8eb0cf4f9cee"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-tcp-test-fixtures",
+          "version": "4.4.8-jitsi-7"
+        }
+      ]
+    }
+  ]
+}

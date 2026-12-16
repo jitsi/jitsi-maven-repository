@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>org.jitsi</groupId>
+  <artifactId>jitsi-dcsctp</artifactId>
+  <versioning>
+    <latest>1.0-18-ga87ff4b</latest>
+    <release>1.0-18-ga87ff4b</release>
+    <versions>
+      <version>1.0-3-gaf9d564</version>
+      <version>1.0-7-gb548df2</version>
+      <version>1.0-18-ga87ff4b</version>
+    </versions>
+    <lastUpdated>20261216154234</lastUpdated>
+  </versioning>
+</metadata>

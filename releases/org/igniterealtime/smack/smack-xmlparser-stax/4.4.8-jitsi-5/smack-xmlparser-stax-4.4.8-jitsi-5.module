@@ -1,0 +1,181 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-xmlparser-stax",
+    "version": "4.4.8-jitsi-5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "ylsusc4yyfcutjzhxxivr4ymue"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser",
+          "version": {
+            "requires": "4.4.8-jitsi-5"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-xmlparser-stax-4.4.8-jitsi-5.jar",
+          "url": "smack-xmlparser-stax-4.4.8-jitsi-5.jar",
+          "size": 7183,
+          "sha512": "15d01320c3c6409de8bf41f16e7c4f92ce15ac9f85f1441fb537db1e728d89d59768d08012509bdaefa2e692d7c0100f0f81f9b9a74ad5dd10eeb6e791e4720c",
+          "sha256": "bce650cabea5cf200e695cca1cdafa20cc9c5016ebd8e306a666a1f228cc9a62",
+          "sha1": "e47e5ed242df4253d8551ef5bef247b91161dccf",
+          "md5": "63fa4629f90b092d805dc742962e10e6"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser",
+          "version": {
+            "requires": "4.4.8-jitsi-5"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-xmlparser-stax-4.4.8-jitsi-5.jar",
+          "url": "smack-xmlparser-stax-4.4.8-jitsi-5.jar",
+          "size": 7183,
+          "sha512": "15d01320c3c6409de8bf41f16e7c4f92ce15ac9f85f1441fb537db1e728d89d59768d08012509bdaefa2e692d7c0100f0f81f9b9a74ad5dd10eeb6e791e4720c",
+          "sha256": "bce650cabea5cf200e695cca1cdafa20cc9c5016ebd8e306a666a1f228cc9a62",
+          "sha1": "e47e5ed242df4253d8551ef5bef247b91161dccf",
+          "md5": "63fa4629f90b092d805dc742962e10e6"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser-stax",
+          "version": {
+            "requires": "4.4.8-jitsi-5"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-xmlparser-stax-4.4.8-jitsi-5-test-fixtures.jar",
+          "url": "smack-xmlparser-stax-4.4.8-jitsi-5-test-fixtures.jar",
+          "size": 261,
+          "sha512": "d33dd3d2a659136e34e2493b9bcf0fa35225d031696c30df98606c6743e792734440dde0a11312fc220e88370d077bf1a387cbc5f3b7b0076c2a1ccfeb96febf",
+          "sha256": "f75489a82af1a16cc5366c19dd667cf6b92a3729fd2491989827f4150172b919",
+          "sha1": "4247f1ccabccf39c6379a0ac59dd3485981a147a",
+          "md5": "42c0109f01b6a9128d47fee659842f5c"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-xmlparser-stax-test-fixtures",
+          "version": "4.4.8-jitsi-5"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser-stax",
+          "version": {
+            "requires": "4.4.8-jitsi-5"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-xmlparser-stax-4.4.8-jitsi-5-test-fixtures.jar",
+          "url": "smack-xmlparser-stax-4.4.8-jitsi-5-test-fixtures.jar",
+          "size": 261,
+          "sha512": "d33dd3d2a659136e34e2493b9bcf0fa35225d031696c30df98606c6743e792734440dde0a11312fc220e88370d077bf1a387cbc5f3b7b0076c2a1ccfeb96febf",
+          "sha256": "f75489a82af1a16cc5366c19dd667cf6b92a3729fd2491989827f4150172b919",
+          "sha1": "4247f1ccabccf39c6379a0ac59dd3485981a147a",
+          "md5": "42c0109f01b6a9128d47fee659842f5c"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-xmlparser-stax-test-fixtures",
+          "version": "4.4.8-jitsi-5"
+        }
+      ]
+    }
+  ]
+}

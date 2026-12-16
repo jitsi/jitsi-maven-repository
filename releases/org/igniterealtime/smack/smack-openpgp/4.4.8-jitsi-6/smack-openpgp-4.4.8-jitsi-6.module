@@ -1,0 +1,251 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-openpgp",
+    "version": "4.4.8-jitsi-6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "lvilw3w4mfhr7a6kt73wt2y57m"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-extensions",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-experimental",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.pgpainless",
+          "module": "pgpainless-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-openpgp-4.4.8-jitsi-6.jar",
+          "url": "smack-openpgp-4.4.8-jitsi-6.jar",
+          "size": 104275,
+          "sha512": "1860561a6ea3a3e6efd533381e226268ea0c48b8bea40f4f0e635ef6f861ce66d6550a00f88c9b1b8f6ffc1c10805babac3eccab784a527ffd9272bdd192cf57",
+          "sha256": "0d6b613439895a8ba44546d8ff909b8daf5b8491d096cd60801f5242d6a016d1",
+          "sha1": "4b95f43c1f564580a8696287c82a4c1a448e1544",
+          "md5": "5dd1847c117174c298f82386e7e6f089"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-extensions",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-experimental",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.pgpainless",
+          "module": "pgpainless-core",
+          "version": {
+            "requires": "0.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-openpgp-4.4.8-jitsi-6.jar",
+          "url": "smack-openpgp-4.4.8-jitsi-6.jar",
+          "size": 104275,
+          "sha512": "1860561a6ea3a3e6efd533381e226268ea0c48b8bea40f4f0e635ef6f861ce66d6550a00f88c9b1b8f6ffc1c10805babac3eccab784a527ffd9272bdd192cf57",
+          "sha256": "0d6b613439895a8ba44546d8ff909b8daf5b8491d096cd60801f5242d6a016d1",
+          "sha1": "4b95f43c1f564580a8696287c82a4c1a448e1544",
+          "md5": "5dd1847c117174c298f82386e7e6f089"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-openpgp",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          },
+          "requestedCapabilities": [
+            {
+              "group": "org.igniterealtime.smack",
+              "name": "smack-core-test-fixtures",
+              "version": "4.4.8-jitsi-6"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-openpgp-4.4.8-jitsi-6-test-fixtures.jar",
+          "url": "smack-openpgp-4.4.8-jitsi-6-test-fixtures.jar",
+          "size": 261,
+          "sha512": "674f9c22dbe292dca51fc36372c8f2166f30a494fca3df953226611b5014276dd89da8226bcd64efb2543a29620fc0793483d1439c0e7f7fe07c79965826a717",
+          "sha256": "0d3b3f8dcf64ab6ad403785552f9f78ac8e0ae84a9f4f1a583681e20be3fdfc2",
+          "sha1": "f46628aa6aff038c1a4352a6101ed49df8a3752e",
+          "md5": "f143c0df2bf3b829dea523072498b480"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-openpgp-test-fixtures",
+          "version": "4.4.8-jitsi-6"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-openpgp",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          },
+          "requestedCapabilities": [
+            {
+              "group": "org.igniterealtime.smack",
+              "name": "smack-core-test-fixtures",
+              "version": "4.4.8-jitsi-6"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-openpgp-4.4.8-jitsi-6-test-fixtures.jar",
+          "url": "smack-openpgp-4.4.8-jitsi-6-test-fixtures.jar",
+          "size": 261,
+          "sha512": "674f9c22dbe292dca51fc36372c8f2166f30a494fca3df953226611b5014276dd89da8226bcd64efb2543a29620fc0793483d1439c0e7f7fe07c79965826a717",
+          "sha256": "0d3b3f8dcf64ab6ad403785552f9f78ac8e0ae84a9f4f1a583681e20be3fdfc2",
+          "sha1": "f46628aa6aff038c1a4352a6101ed49df8a3752e",
+          "md5": "f143c0df2bf3b829dea523072498b480"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-openpgp-test-fixtures",
+          "version": "4.4.8-jitsi-6"
+        }
+      ]
+    }
+  ]
+}

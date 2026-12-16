@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>org.jitsi</groupId>
+  <artifactId>jniwrapper-java</artifactId>
+  <versioning>
+    <latest>1.0-14-ge26331d</latest>
+    <release>1.0-14-ge26331d</release>
+    <versions>
+      <version>1.0-11-gcd70942</version>
+      <version>1.0-14-ge26331d</version>
+    </versions>
+    <lastUpdated>20261216154234</lastUpdated>
+  </versioning>
+</metadata>

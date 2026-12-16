@@ -1,0 +1,202 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-xmlparser-xpp3",
+    "version": "4.4.8-jitsi-7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "x5aihn5rpbhkxmb5unng5luhpa"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "xpp3",
+          "module": "xpp3_min",
+          "version": {
+            "requires": "1.1.4c"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-xmlparser-xpp3-4.4.8-jitsi-7.jar",
+          "url": "smack-xmlparser-xpp3-4.4.8-jitsi-7.jar",
+          "size": 6391,
+          "sha512": "2bc7e2b8149b0d090f925e589e8e01ab6ee7fa98fea2d17f7c07e7c350322ec4d81e16340059c3373f989a8657f63ac39d1fbc6afdf81c7567dcf7c1e0253f9b",
+          "sha256": "2f53073aaef430ac1392c7fab5b29c6d54ac33508d0ba09b0ccfcb0b9b087088",
+          "sha1": "cbda7214d61478ac106b301f12e84de2f3ae0392",
+          "md5": "a4881e60715f505bdbc2fed4ca90bf73"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "xpp3",
+          "module": "xpp3",
+          "version": {
+            "requires": "1.1.4c"
+          }
+        },
+        {
+          "group": "xpp3",
+          "module": "xpp3_min",
+          "version": {
+            "requires": "1.1.4c"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-xmlparser-xpp3-4.4.8-jitsi-7.jar",
+          "url": "smack-xmlparser-xpp3-4.4.8-jitsi-7.jar",
+          "size": 6391,
+          "sha512": "2bc7e2b8149b0d090f925e589e8e01ab6ee7fa98fea2d17f7c07e7c350322ec4d81e16340059c3373f989a8657f63ac39d1fbc6afdf81c7567dcf7c1e0253f9b",
+          "sha256": "2f53073aaef430ac1392c7fab5b29c6d54ac33508d0ba09b0ccfcb0b9b087088",
+          "sha1": "cbda7214d61478ac106b301f12e84de2f3ae0392",
+          "md5": "a4881e60715f505bdbc2fed4ca90bf73"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser-xpp3",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-xmlparser-xpp3-4.4.8-jitsi-7-test-fixtures.jar",
+          "url": "smack-xmlparser-xpp3-4.4.8-jitsi-7-test-fixtures.jar",
+          "size": 261,
+          "sha512": "8f87af0a3735597cc7db7a7d04b4f2fa5bc0d0b5f9435be3a9f638095fdd00c51c6eb6bcede502a6b36a800cf69cb7fd0f9e3310837a307f5cdf3c66306ee585",
+          "sha256": "63dc9b9c78a459acf0b1384efa7e8be4af5fd75e4139f7d9f4485ec40b360ad2",
+          "sha1": "f1d002973ea615f911d0f1d98a22a12c11bb5e05",
+          "md5": "ee700be60836d0ab717ca77e847f0d8a"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-xmlparser-xpp3-test-fixtures",
+          "version": "4.4.8-jitsi-7"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser-xpp3",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-xmlparser-xpp3-4.4.8-jitsi-7-test-fixtures.jar",
+          "url": "smack-xmlparser-xpp3-4.4.8-jitsi-7-test-fixtures.jar",
+          "size": 261,
+          "sha512": "8f87af0a3735597cc7db7a7d04b4f2fa5bc0d0b5f9435be3a9f638095fdd00c51c6eb6bcede502a6b36a800cf69cb7fd0f9e3310837a307f5cdf3c66306ee585",
+          "sha256": "63dc9b9c78a459acf0b1384efa7e8be4af5fd75e4139f7d9f4485ec40b360ad2",
+          "sha1": "f1d002973ea615f911d0f1d98a22a12c11bb5e05",
+          "md5": "ee700be60836d0ab717ca77e847f0d8a"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-xmlparser-xpp3-test-fixtures",
+          "version": "4.4.8-jitsi-7"
+        }
+      ]
+    }
+  ]
+}

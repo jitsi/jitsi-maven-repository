@@ -1,0 +1,195 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-bosh",
+    "version": "4.4.8-jitsi-7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "x5aihn5rpbhkxmb5unng5luhpa"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.igniterealtime.jbosh",
+          "module": "jbosh",
+          "version": {
+            "requires": "[0.9.1,0.9.999]"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-bosh-4.4.8-jitsi-7.jar",
+          "url": "smack-bosh-4.4.8-jitsi-7.jar",
+          "size": 17883,
+          "sha512": "f66f3383b6d69a7006d08ad6842b8adb8b8e2bd66142f8282b31dbd23e02725b6a6457aa8e2c6766a03c0f93809ff7efe7aa24dc880ca8ffce9dbdabc4ad40f8",
+          "sha256": "436fd5be35af3c1ba723d2f6ef4916b9a63621de434b4a96ebd005a5201f5c95",
+          "sha1": "45828b74c68ef1af19aa599bae797c1f38b827d2",
+          "md5": "dec13a36ec244b9b1c6b7bbe90bc7dfb"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.igniterealtime.jbosh",
+          "module": "jbosh",
+          "version": {
+            "requires": "[0.9.1,0.9.999]"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-bosh-4.4.8-jitsi-7.jar",
+          "url": "smack-bosh-4.4.8-jitsi-7.jar",
+          "size": 17883,
+          "sha512": "f66f3383b6d69a7006d08ad6842b8adb8b8e2bd66142f8282b31dbd23e02725b6a6457aa8e2c6766a03c0f93809ff7efe7aa24dc880ca8ffce9dbdabc4ad40f8",
+          "sha256": "436fd5be35af3c1ba723d2f6ef4916b9a63621de434b4a96ebd005a5201f5c95",
+          "sha1": "45828b74c68ef1af19aa599bae797c1f38b827d2",
+          "md5": "dec13a36ec244b9b1c6b7bbe90bc7dfb"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-bosh",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-bosh-4.4.8-jitsi-7-test-fixtures.jar",
+          "url": "smack-bosh-4.4.8-jitsi-7-test-fixtures.jar",
+          "size": 261,
+          "sha512": "512cc3fd281ba2299a93fb053af8003ffe21535873d34cf7632d73db45c95383b296dca821845267d8027a62eae24c97024668486cc25507ff8066265207b269",
+          "sha256": "1bbd9cbb84d7c822ee405133f9759112a30e7d95dc7421ffbf0bb6500a7667cf",
+          "sha1": "fd062fe00f76aeb3dbd9f5dbf112d64dbab88286",
+          "md5": "817d0acc2ae16c9fa3553cf79e90cd6c"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-bosh-test-fixtures",
+          "version": "4.4.8-jitsi-7"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-bosh",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-bosh-4.4.8-jitsi-7-test-fixtures.jar",
+          "url": "smack-bosh-4.4.8-jitsi-7-test-fixtures.jar",
+          "size": 261,
+          "sha512": "512cc3fd281ba2299a93fb053af8003ffe21535873d34cf7632d73db45c95383b296dca821845267d8027a62eae24c97024668486cc25507ff8066265207b269",
+          "sha256": "1bbd9cbb84d7c822ee405133f9759112a30e7d95dc7421ffbf0bb6500a7667cf",
+          "sha1": "fd062fe00f76aeb3dbd9f5dbf112d64dbab88286",
+          "md5": "817d0acc2ae16c9fa3553cf79e90cd6c"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-bosh-test-fixtures",
+          "version": "4.4.8-jitsi-7"
+        }
+      ]
+    }
+  ]
+}

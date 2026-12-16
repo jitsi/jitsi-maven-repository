@@ -1,0 +1,195 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-android-extensions",
+    "version": "4.4.8-jitsi-7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "x5aihn5rpbhkxmb5unng5luhpa"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-android",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-extensions",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-android-extensions-4.4.8-jitsi-7.jar",
+          "url": "smack-android-extensions-4.4.8-jitsi-7.jar",
+          "size": 6257,
+          "sha512": "68d886b7710a2f6a2480d4f63462bc65a22b83b16acdaa9cf45310a51f9a9b007e31a2dbd7f44a73c9d89db43b4df08eafd58eeb4dca3b23af8b8185f9ad15c0",
+          "sha256": "704e28adea60ffe6f24bddc20bda54496c61afbf6bfdcb6652407627673463f5",
+          "sha1": "c777b8fe4e44dc811f86ea90aca8b51d42a39102",
+          "md5": "78334bd5c6c1d3df8668d7c452e50977"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-android",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-extensions",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-android-extensions-4.4.8-jitsi-7.jar",
+          "url": "smack-android-extensions-4.4.8-jitsi-7.jar",
+          "size": 6257,
+          "sha512": "68d886b7710a2f6a2480d4f63462bc65a22b83b16acdaa9cf45310a51f9a9b007e31a2dbd7f44a73c9d89db43b4df08eafd58eeb4dca3b23af8b8185f9ad15c0",
+          "sha256": "704e28adea60ffe6f24bddc20bda54496c61afbf6bfdcb6652407627673463f5",
+          "sha1": "c777b8fe4e44dc811f86ea90aca8b51d42a39102",
+          "md5": "78334bd5c6c1d3df8668d7c452e50977"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-android-extensions",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-android-extensions-4.4.8-jitsi-7-test-fixtures.jar",
+          "url": "smack-android-extensions-4.4.8-jitsi-7-test-fixtures.jar",
+          "size": 261,
+          "sha512": "512cc3fd281ba2299a93fb053af8003ffe21535873d34cf7632d73db45c95383b296dca821845267d8027a62eae24c97024668486cc25507ff8066265207b269",
+          "sha256": "1bbd9cbb84d7c822ee405133f9759112a30e7d95dc7421ffbf0bb6500a7667cf",
+          "sha1": "fd062fe00f76aeb3dbd9f5dbf112d64dbab88286",
+          "md5": "817d0acc2ae16c9fa3553cf79e90cd6c"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-android-extensions-test-fixtures",
+          "version": "4.4.8-jitsi-7"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-android-extensions",
+          "version": {
+            "requires": "4.4.8-jitsi-7"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-android-extensions-4.4.8-jitsi-7-test-fixtures.jar",
+          "url": "smack-android-extensions-4.4.8-jitsi-7-test-fixtures.jar",
+          "size": 261,
+          "sha512": "512cc3fd281ba2299a93fb053af8003ffe21535873d34cf7632d73db45c95383b296dca821845267d8027a62eae24c97024668486cc25507ff8066265207b269",
+          "sha256": "1bbd9cbb84d7c822ee405133f9759112a30e7d95dc7421ffbf0bb6500a7667cf",
+          "sha1": "fd062fe00f76aeb3dbd9f5dbf112d64dbab88286",
+          "md5": "817d0acc2ae16c9fa3553cf79e90cd6c"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-android-extensions-test-fixtures",
+          "version": "4.4.8-jitsi-7"
+        }
+      ]
+    }
+  ]
+}

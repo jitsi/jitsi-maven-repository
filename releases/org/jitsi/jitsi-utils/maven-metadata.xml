@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>org.jitsi</groupId>
+  <artifactId>jitsi-utils</artifactId>
+  <versioning>
+    <latest>1.0-129-g22af39b</latest>
+    <release>1.0-129-g22af39b</release>
+    <versions>
+      <version>1.0-114-g43815ed</version>
+      <version>1.0-119-ga7b23ff</version>
+      <version>1.0-124-ge57838f</version>
+      <version>1.0-127-g6c65524</version>
+      <version>1.0-129-g22af39b</version>
+    </versions>
+    <lastUpdated>20261216154234</lastUpdated>
+  </versioning>
+</metadata>

@@ -1,0 +1,195 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-omemo-signal-integration-test",
+    "version": "4.4.8-jitsi-6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "lvilw3w4mfhr7a6kt73wt2y57m"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-integration-test",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-omemo-signal",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-omemo-signal-integration-test-4.4.8-jitsi-6.jar",
+          "url": "smack-omemo-signal-integration-test-4.4.8-jitsi-6.jar",
+          "size": 2485,
+          "sha512": "98bcb9b4c35e5726fdb9dcb70a24b657ea06612761fbf486699d5d2888e13e2b555e58570ebd8c8c9e95ade9cb4a2ee49a2884cd66be072091cb33ecf164ee9d",
+          "sha256": "a4f37a1bf040cc9a9c3175e10b8a869e25d23dc26355f0e350d3c103f201e61b",
+          "sha1": "2ca72b4f85b9e824fcc67c82dee045d30451b09e",
+          "md5": "902b1d9a13147995eeaf15d35db71bf5"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-integration-test",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-omemo-signal",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-omemo-signal-integration-test-4.4.8-jitsi-6.jar",
+          "url": "smack-omemo-signal-integration-test-4.4.8-jitsi-6.jar",
+          "size": 2485,
+          "sha512": "98bcb9b4c35e5726fdb9dcb70a24b657ea06612761fbf486699d5d2888e13e2b555e58570ebd8c8c9e95ade9cb4a2ee49a2884cd66be072091cb33ecf164ee9d",
+          "sha256": "a4f37a1bf040cc9a9c3175e10b8a869e25d23dc26355f0e350d3c103f201e61b",
+          "sha1": "2ca72b4f85b9e824fcc67c82dee045d30451b09e",
+          "md5": "902b1d9a13147995eeaf15d35db71bf5"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-omemo-signal-integration-test",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-omemo-signal-integration-test-4.4.8-jitsi-6-test-fixtures.jar",
+          "url": "smack-omemo-signal-integration-test-4.4.8-jitsi-6-test-fixtures.jar",
+          "size": 261,
+          "sha512": "674f9c22dbe292dca51fc36372c8f2166f30a494fca3df953226611b5014276dd89da8226bcd64efb2543a29620fc0793483d1439c0e7f7fe07c79965826a717",
+          "sha256": "0d3b3f8dcf64ab6ad403785552f9f78ac8e0ae84a9f4f1a583681e20be3fdfc2",
+          "sha1": "f46628aa6aff038c1a4352a6101ed49df8a3752e",
+          "md5": "f143c0df2bf3b829dea523072498b480"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-omemo-signal-integration-test-test-fixtures",
+          "version": "4.4.8-jitsi-6"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-omemo-signal-integration-test",
+          "version": {
+            "requires": "4.4.8-jitsi-6"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-omemo-signal-integration-test-4.4.8-jitsi-6-test-fixtures.jar",
+          "url": "smack-omemo-signal-integration-test-4.4.8-jitsi-6-test-fixtures.jar",
+          "size": 261,
+          "sha512": "674f9c22dbe292dca51fc36372c8f2166f30a494fca3df953226611b5014276dd89da8226bcd64efb2543a29620fc0793483d1439c0e7f7fe07c79965826a717",
+          "sha256": "0d3b3f8dcf64ab6ad403785552f9f78ac8e0ae84a9f4f1a583681e20be3fdfc2",
+          "sha1": "f46628aa6aff038c1a4352a6101ed49df8a3752e",
+          "md5": "f143c0df2bf3b829dea523072498b480"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-omemo-signal-integration-test-test-fixtures",
+          "version": "4.4.8-jitsi-6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>org.jitsi</groupId>
+  <artifactId>jicoco-test-kotlin</artifactId>
+  <versioning>
+    <latest>1.1-132-g906f995</latest>
+    <release>1.1-132-g906f995</release>
+    <versions>
+      <version>1.1-127-gf49982f</version>
+      <version>1.1-129-g23ac61c</version>
+      <version>1.1-132-g906f995</version>
+    </versions>
+    <lastUpdated>20261216154234</lastUpdated>
+  </versioning>
+</metadata>
