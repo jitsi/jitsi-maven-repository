@@ -1,0 +1,131 @@
+name: Publish to jitsi-maven-repository
+description: >
+  Add a staged Maven release to jitsi/jitsi-maven-repository. Optionally start
+  the central-sync workflow of that repository, which uploads the same files to
+  Maven Central. Do not call it as jitsi/jitsi-maven-repository/...@<sha>: then
+  the runner downloads the whole repository. Check out /tools/ and
+  /.github/actions/ of the repository at a pinned commit, and call the action
+  by its local path. See the README of the repository.
+
+inputs:
+  staging-dir:
+    description: >
+      Folder in Maven repository layout, written by
+      mvn deploy -DaltDeploymentRepository=staging::default::file://<folder>.
+    required: true
+  central:
+    description: "'true' to start the central-sync workflow for the version folders."
+    required: false
+    default: 'false'
+  client-id:
+    description: Client ID of the GitHub App that can push to jitsi-maven-repository.
+    required: true
+  private-key:
+    description: Private key of that GitHub App.
+    required: true
+
+outputs:
+  versions:
+    description: The version folders, relative to releases/, one on each line.
+    value: ${{ steps.add.outputs.versions }}
+
+runs:
+  using: composite
+  steps:
+    - name: Get a token for jitsi-maven-repository
+      id: token
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      with:
+        client-id: ${{ inputs.client-id }}
+        private-key: ${{ inputs.private-key }}
+        owner: jitsi
+        repositories: jitsi-maven-repository
+        permission-contents: write
+        permission-actions: write
+
+    - name: Add the release to jitsi-maven-repository
+      id: add
+      shell: bash
+      env:
+        STAGING: ${{ inputs.staging-dir }}
+        TOKEN: ${{ steps.token.outputs.token }}
+        APP_SLUG: ${{ steps.token.outputs.app-slug }}
+        SOURCE: ${{ github.repository }}@${{ github.sha }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        REPO_NAME: ${{ github.event.repository.name }}
+      run: |
+        set -euo pipefail
+        STAGING=$(cd "$STAGING" && pwd)
+        JMR="$RUNNER_TEMP/jitsi-maven-repository"
+        LIST="$RUNNER_TEMP/jmr-versions.txt"
+        rm -rf "$JMR"
+        # The clone holds the token in .git/config. Remove it when this step ends.
+        trap 'cd / && rm -rf "$JMR"' EXIT
+
+        # Sparse checkout: the artifact folders of this release only.
+        POMS=$(cd "$STAGING" && find . -name '*.pom')
+        ARTIFACT_LIST=$(echo "$POMS" | sed -n 's#^\./\(.*\)/[^/]*/[^/]*\.pom$#\1#p' | sort -u)
+        mapfile -t ARTIFACTS <<< "$ARTIFACT_LIST"
+        if [ -z "$ARTIFACT_LIST" ]; then echo "::error::No .pom file in $STAGING"; exit 1; fi
+        SPARSE=()
+        for a in "${ARTIFACTS[@]}"; do SPARSE+=("/releases/$a/"); done
+        # The tools come from the same commit as this action, not from master.
+        TOOLS=$(cd "$GITHUB_ACTION_PATH/../../../tools" && pwd)
+
+        BOT_ID=$(GH_TOKEN="$TOKEN" gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id)
+        AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+        git -c http.https://github.com/.extraheader="$AUTH" clone -q --filter=blob:none --no-checkout --depth 1 \
+          https://github.com/jitsi/jitsi-maven-repository.git "$JMR"
+        cd "$JMR"
+        git config http.https://github.com/.extraheader "$AUTH"
+        git config user.name "${APP_SLUG}[bot]"
+        git config user.email "${BOT_ID}+${APP_SLUG}[bot]@users.noreply.github.com"
+        git sparse-checkout set --no-cone "${SPARSE[@]}"
+        git checkout -q master
+
+        # Another release can push between our fetch and our push. Then start again
+        # from the new master. publish.py add gives the same result on each try.
+        for try in 1 2 3 4 5; do
+          git fetch -q --depth 1 origin master
+          git reset -q --hard origin/master
+          python3 -I "$TOOLS/publish.py" add "$STAGING" . "$LIST"
+          CHANGES=$(git status --porcelain releases)
+          if [ -z "$CHANGES" ]; then
+            echo "All version folders are in jitsi-maven-repository already."
+            break
+          fi
+          VERSIONS=$(xargs -n1 basename < "$LIST" | sort -u | paste -sd' ' -)
+          git add -A releases
+          git commit -q -F - <<EOF
+        $REPO_NAME $VERSIONS
+
+        From $SOURCE
+        $RUN_URL
+        EOF
+          if git push -q origin HEAD:master; then
+            echo "Pushed $(git rev-parse --short HEAD) to jitsi-maven-repository."
+            break
+          fi
+          if [ "$try" -eq 5 ]; then echo "::error::Push to jitsi-maven-repository failed 5 times"; exit 1; fi
+          sleep $((try * 5))
+        done
+
+        {
+          echo 'versions<<EOF_VERSIONS'
+          cat "$LIST"
+          echo 'EOF_VERSIONS'
+        } >> "$GITHUB_OUTPUT"
+
+    - name: Start the central-sync workflow
+      if: inputs.central == 'true'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ steps.token.outputs.token }}
+        VERSIONS: ${{ steps.add.outputs.versions }}
+      run: |
+        set -euo pipefail
+        LIST=$(echo "$VERSIONS" | paste -sd' ' -)
+        gh workflow run central-sync.yml --repo jitsi/jitsi-maven-repository --ref master -f versions="$LIST"
+        URL=https://github.com/jitsi/jitsi-maven-repository/actions/workflows/central-sync.yml
+        echo "Started central-sync for: $LIST"
+        echo "Maven Central: central-sync started for \`$LIST\`. See $URL" >> "$GITHUB_STEP_SUMMARY"

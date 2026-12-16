@@ -57,3 +57,52 @@ The restructure kept these versions:
 - Keep each file below 50 MB.
 - After you add or remove a version, run `tools/rebuild-metadata.py . <artifact directory>`.
   The script writes `maven-metadata.xml` and its checksums from the version directories.
+
+## Publishing from GitHub Actions
+
+A library publishes with the action `.github/actions/publish`. Its release job does these steps:
+
+1. Build and sign the release into a staging folder:
+   `mvn -Drelease=true -DskipTests -DaltDeploymentRepository=staging::default::file://<folder> deploy`.
+2. Check out `/tools/` and `/.github/actions/` of this repository at a pinned commit.
+3. Call the action by its local path, with the staging folder, the client ID and the private key
+   of the GitHub App that can push to this repository, and `central: 'true'` or `'false'`.
+
+Do not call the action as `jitsi/jitsi-maven-repository/.github/actions/publish@<sha>`. Then the
+runner downloads an archive of the whole repository, which is more than 2 GB.
+
+```yaml
+- uses: actions/checkout@<sha> # <tag>
+  with:
+    repository: jitsi/jitsi-maven-repository
+    ref: <commit of jitsi-maven-repository>
+    path: jitsi-maven-repository
+    filter: blob:none
+    sparse-checkout: |
+      /tools/
+      /.github/actions/
+    sparse-checkout-cone-mode: false
+    persist-credentials: false
+- uses: ./jitsi-maven-repository/.github/actions/publish
+  with:
+    staging-dir: ${{ runner.temp }}/staging
+    central: 'true'
+    client-id: ${{ vars.JMR_PUBLISH_CLIENT_ID }}
+    private-key: ${{ secrets.JMR_PUBLISH_PRIVATE_KEY }}
+```
+
+The action runs `tools/publish.py` from the same checkout, so the pinned commit covers the tools too.
+
+The action adds the version folders to `releases/` and pushes them to `master`. If `central` is
+`'true'`, it starts the workflow `central-sync.yml`.
+
+The workflow `central-sync.yml` uploads version folders of this repository to Maven Central, with
+the same files. It skips a folder that Maven Central has already. To start it by hand, open
+**Actions > Sync to Maven Central > Run workflow**, and give the version folders, separated by
+spaces. Example: `org/jitsi/jicoco-config/1.1-190-ge52cce5`. Only folders under `org/jitsi/` are
+accepted. Each `.pom`, `.jar` and `.aar` file must have an `.asc` signature. The versions that were
+in this repository before the publish action have no signatures, so they cannot go to Maven Central.
+
+If the sync fails, the workflow opens an issue in this repository.
+
+Tests of the tools: `python3 -m unittest discover -s tools -p 'test_*.py'`.

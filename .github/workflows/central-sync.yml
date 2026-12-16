@@ -1,0 +1,157 @@
+name: Sync to Maven Central
+
+# Upload version folders of this repository to Maven Central, with the same
+# files. The publish action starts this workflow for a library that has Central
+# on. A person can also start it by hand, for example when ice4j needs a
+# jicoco-config version on Maven Central.
+
+on:
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: >
+          Version folders under releases/, separated by spaces. Example:
+          org/jitsi/jicoco-config/1.1-190-ge52cce5 org/jitsi/jicoco-parent/1.1-190-ge52cce5
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: write  # to open an issue when the sync fails
+
+# No concurrency group: GitHub cancels a pending run when a newer one is
+# queued in the same group. Parallel uploads of different versions are fine.
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the input
+        id: input
+        env:
+          VERSIONS: ${{ inputs.versions }}
+        run: |
+          set -euo pipefail
+          LIST="$RUNNER_TEMP/central-versions.txt"
+          : > "$LIST"
+          SPARSE=/tools/
+          set -f  # no glob expansion of the input
+          for rel in $VERSIONS; do
+            rel=${rel#releases/}; rel=${rel%/}
+            # Only org.jitsi, which our Central account owns. No "..", no snapshots.
+            if ! [[ "$rel" =~ ^org/jitsi/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)+$ ]] || [[ "/$rel/" == */../* ]] || [[ "$rel" == *-SNAPSHOT ]]; then
+              echo "::error::Not a release version folder under releases/org/jitsi/: $rel"; exit 1
+            fi
+            echo "$rel" >> "$LIST"
+            SPARSE="$SPARSE"$'\n'"/releases/$rel/"
+          done
+          if [ ! -s "$LIST" ]; then echo "::error::No version folder in the input"; exit 1; fi
+          if [ "$(wc -l < "$LIST")" -gt 50 ]; then echo "::error::More than 50 version folders"; exit 1; fi
+          {
+            echo 'sparse<<EOF_SPARSE'
+            echo "$SPARSE"
+            echo 'EOF_SPARSE'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          filter: blob:none
+          sparse-checkout: ${{ steps.input.outputs.sparse }}
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Upload to Maven Central
+        env:
+          CENTRAL_USER: ${{ secrets.SONATYPE_USER_2 }}
+          CENTRAL_PW: ${{ secrets.SONATYPE_PW_2 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CENTRAL_USER" ] || [ -z "$CENTRAL_PW" ]; then
+            echo "::error::The secrets SONATYPE_USER_2 and SONATYPE_PW_2 are not available to this repository"; exit 1
+          fi
+          LIST="$RUNNER_TEMP/central-versions.txt"
+          TODO="$RUNNER_TEMP/central-todo.txt"
+          ZIP="$RUNNER_TEMP/central-bundle.zip"
+          BODY="$RUNNER_TEMP/central-response.txt"
+
+          # http <expected codes> <curl arguments...>: run curl up to 4 times
+          # until the HTTP status is one of the expected codes. Print the status.
+          # The response body is in $BODY. On failure, print the body and exit.
+          http() {
+            local want=$1 code=000; shift
+            for try in 1 2 3 4; do
+              code=$(curl -sS -o "$BODY" -w '%{http_code}' "$@") || code=000
+              case " $want " in *" $code "*) echo "$code"; return 0 ;; esac
+              # 4xx other than 429 does not change on a retry.
+              case "$code" in 4??) [ "$code" = 429 ] || break ;; esac
+              sleep $((try * 10))
+            done
+            echo "::error::HTTP $code from: ${*: -1}" >&2
+            cat "$BODY" >&2 || true
+            exit 1
+          }
+
+          # Each folder must be in this repository. Skip the folders that Maven
+          # Central has already: Central does not accept a version again.
+          : > "$TODO"
+          while read -r rel; do
+            a=$(basename "$(dirname "$rel")"); v=$(basename "$rel")
+            if [ ! -f "releases/$rel/$a-$v.pom" ]; then
+              echo "::error::Not in this repository: releases/$rel/$a-$v.pom"; exit 1
+            fi
+            code=$(http "200 404" -I "https://repo1.maven.org/maven2/$rel/$a-$v.pom")
+            if [ "$code" = 200 ]; then echo "On Maven Central already: $rel"; else echo "$rel" >> "$TODO"; fi
+          done < "$LIST"
+          if [ ! -s "$TODO" ]; then echo "Nothing to upload to Maven Central."; exit 0; fi
+
+          python3 -I tools/publish.py bundle . "$TODO" "$ZIP"
+          AUTH="Authorization: Bearer $(printf '%s:%s' "$CENTRAL_USER" "$CENTRAL_PW" | base64 -w0)"
+          NAME="jitsi-maven-repository-run-$GITHUB_RUN_ID"
+          # No retry of the upload: a repeated upload makes a second deployment.
+          CODE=$(curl -sS -o "$BODY" -w '%{http_code}' -H "$AUTH" -F "bundle=@$ZIP;type=application/octet-stream" \
+            "https://central.sonatype.com/api/v1/publisher/upload?publishingType=AUTOMATIC&name=$NAME") || CODE=000
+          if [ "$CODE" != 201 ]; then
+            echo "::error::Maven Central refused the upload (HTTP $CODE)"; cat "$BODY"; exit 1
+          fi
+          ID=$(cat "$BODY")
+          echo "Deployment $ID"
+
+          # AUTOMATIC: Central validates the bundle, then publishes it.
+          # PUBLISHING means that validation passed. It can still go to FAILED.
+          # PUBLISHED means that the files are on Maven Central.
+          STATE=
+          for i in $(seq 1 240); do
+            sleep 15
+            http 200 -X POST -H "$AUTH" "https://central.sonatype.com/api/v1/publisher/status?id=$ID" > /dev/null
+            STATE=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["deploymentState"])' "$BODY")
+            echo "State: $STATE"
+            case "$STATE" in
+              PUBLISHED)
+                sed "s/^/Published to Maven Central (deployment $ID): /" "$TODO" >> "$GITHUB_STEP_SUMMARY"
+                exit 0 ;;
+              FAILED) echo "::error::Maven Central rejected deployment $ID"; cat "$BODY"; exit 1 ;;
+            esac
+          done
+          if [ "$STATE" = PUBLISHING ]; then
+            echo "::warning::Deployment $ID passed validation but is still PUBLISHING after 60 minutes. Check it in the Central Portal."
+            sed "s/^/Still PUBLISHING on Maven Central after 60 minutes (deployment $ID): /" "$TODO" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "::error::Deployment $ID is $STATE after 60 minutes"
+          exit 1
+
+      # A run that the publish action starts has no person to notify. An issue
+      # notifies the people who watch this repository.
+      - name: Open an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSIONS: ${{ inputs.versions }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf 'The workflow central-sync.yml failed.\n\nRun: %s\n\nVersion folders:\n\n```\n%s\n```\n' \
+            "$RUN_URL" "$VERSIONS" > "$RUNNER_TEMP/issue.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Sync to Maven Central failed (run $GITHUB_RUN_ID)" \
+            --body-file "$RUNNER_TEMP/issue.md"
