@@ -3,8 +3,8 @@
   <groupId>org.jitsi</groupId>
   <artifactId>jitsi-xmpp-extensions</artifactId>
   <versioning>
-    <latest>1.0-135-ge95836c</latest>
-    <release>1.0-135-ge95836c</release>
+    <latest>1.0-136-g1a3ea16</latest>
+    <release>1.0-136-g1a3ea16</release>
     <versions>
       <version>1.0-78-g62d03d4</version>
       <version>1.0-79-gdc9285e</version>
@@ -12,7 +12,8 @@
       <version>1.0-81-g3816e5a</version>
       <version>1.0-84-g4675450</version>
       <version>1.0-135-ge95836c</version>
+      <version>1.0-136-g1a3ea16</version>
     </versions>
-    <lastUpdated>20261217160949</lastUpdated>
+    <lastUpdated>20261217185506</lastUpdated>
   </versioning>
 </metadata>
