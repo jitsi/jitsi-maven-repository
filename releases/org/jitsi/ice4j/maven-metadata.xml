@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>org.jitsi</groupId>
+  <artifactId>ice4j</artifactId>
+  <versioning>
+    <latest>3.2-34-g03a50eb</latest>
+    <release>3.2-34-g03a50eb</release>
+    <versions>
+      <version>3.2-34-g03a50eb</version>
+    </versions>
+    <lastUpdated>20261217161150</lastUpdated>
+  </versioning>
+</metadata>
