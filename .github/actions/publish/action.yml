@@ -23,6 +23,18 @@ inputs:
   private-key:
     description: Private key of that GitHub App.
     required: true
+  source-name:
+    description: >
+      Name of the source for the commit title. Default: the name of the repository
+      that runs the workflow.
+    required: false
+    default: ''
+  source:
+    description: >
+      The source of the release, <owner>/<repo>@<sha>, for the commit message.
+      Default: the repository and commit that run the workflow.
+    required: false
+    default: ''
 
 outputs:
   versions:
@@ -50,9 +62,9 @@ runs:
         STAGING: ${{ inputs.staging-dir }}
         TOKEN: ${{ steps.token.outputs.token }}
         APP_SLUG: ${{ steps.token.outputs.app-slug }}
-        SOURCE: ${{ github.repository }}@${{ github.sha }}
+        SOURCE: ${{ inputs.source || format('{0}@{1}', github.repository, github.sha) }}
         RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        REPO_NAME: ${{ github.event.repository.name }}
+        REPO_NAME: ${{ inputs.source-name || github.event.repository.name }}
       run: |
         set -euo pipefail
         STAGING=$(cd "$STAGING" && pwd)
