@@ -1,0 +1,195 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-debug-slf4j",
+    "version": "4.4.8-jitsi-8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "h7druudg45a2bpxzggbnupnmqu"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "[1.7,1.8)"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-debug-slf4j-4.4.8-jitsi-8.jar",
+          "url": "smack-debug-slf4j-4.4.8-jitsi-8.jar",
+          "size": 7040,
+          "sha512": "91156ee21e21bc2f64f2f974be123dd449595c2775de01996cfbb7c66f00381d8a136f77783eb592655a6b5e19d1a29805cbfe8260175a6d40510f1d10160320",
+          "sha256": "c76731012c812f8dc6ab23d7c9607f103bfe3fca9cb8a5d55d4e369b072f494c",
+          "sha1": "5a4506a7d656137e0f9a00d193e654fe6dc8ffa6",
+          "md5": "6ceb078461c3b5747b1f3835d19ee849"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "[1.7,1.8)"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-debug-slf4j-4.4.8-jitsi-8.jar",
+          "url": "smack-debug-slf4j-4.4.8-jitsi-8.jar",
+          "size": 7040,
+          "sha512": "91156ee21e21bc2f64f2f974be123dd449595c2775de01996cfbb7c66f00381d8a136f77783eb592655a6b5e19d1a29805cbfe8260175a6d40510f1d10160320",
+          "sha256": "c76731012c812f8dc6ab23d7c9607f103bfe3fca9cb8a5d55d4e369b072f494c",
+          "sha1": "5a4506a7d656137e0f9a00d193e654fe6dc8ffa6",
+          "md5": "6ceb078461c3b5747b1f3835d19ee849"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-debug-slf4j",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-debug-slf4j-4.4.8-jitsi-8-test-fixtures.jar",
+          "url": "smack-debug-slf4j-4.4.8-jitsi-8-test-fixtures.jar",
+          "size": 261,
+          "sha512": "b3fca04b71220efd836978008233a3bda93aa06f424ec6c274e11d5de06c346d49e99918089a7f17997693878cf9b404c06c12fb4f695ee87513088415503a18",
+          "sha256": "fe6424ca07a9364a3c64b8b4cdcc37f994c4065c36ba69520be3b9ac71401291",
+          "sha1": "7dd72bb4cb3d33a52ff5e83b29edb0bc9eb39b85",
+          "md5": "f85dc2b0c4c4cd75b494b83240a1aae3"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-debug-slf4j-test-fixtures",
+          "version": "4.4.8-jitsi-8"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-debug-slf4j",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-debug-slf4j-4.4.8-jitsi-8-test-fixtures.jar",
+          "url": "smack-debug-slf4j-4.4.8-jitsi-8-test-fixtures.jar",
+          "size": 261,
+          "sha512": "b3fca04b71220efd836978008233a3bda93aa06f424ec6c274e11d5de06c346d49e99918089a7f17997693878cf9b404c06c12fb4f695ee87513088415503a18",
+          "sha256": "fe6424ca07a9364a3c64b8b4cdcc37f994c4065c36ba69520be3b9ac71401291",
+          "sha1": "7dd72bb4cb3d33a52ff5e83b29edb0bc9eb39b85",
+          "md5": "f85dc2b0c4c4cd75b494b83240a1aae3"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-debug-slf4j-test-fixtures",
+          "version": "4.4.8-jitsi-8"
+        }
+      ]
+    }
+  ]
+}

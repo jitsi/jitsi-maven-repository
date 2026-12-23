@@ -1,0 +1,209 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-streammanagement",
+    "version": "4.4.8-jitsi-8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "h7druudg45a2bpxzggbnupnmqu"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-streammanagement-4.4.8-jitsi-8.jar",
+          "url": "smack-streammanagement-4.4.8-jitsi-8.jar",
+          "size": 35000,
+          "sha512": "fa504dc2077326a45b63176fb53e0a20f3e5d0ab7c246c9d0177b47cfee44a240c1fc72d9caebd926bd0ec0d6dd2fc020192ba931c1a2bde71d762439a579b15",
+          "sha256": "bcf856fdab7f99a42c8e14a6902d5614ec2d3a50cdec1cde9392ec61d70b0baf",
+          "sha1": "8f24aa1f4527c4294e5647bce540dac071b68771",
+          "md5": "8fca5a51ae39539f35e16f3d809d3a11"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-streammanagement-4.4.8-jitsi-8.jar",
+          "url": "smack-streammanagement-4.4.8-jitsi-8.jar",
+          "size": 35000,
+          "sha512": "fa504dc2077326a45b63176fb53e0a20f3e5d0ab7c246c9d0177b47cfee44a240c1fc72d9caebd926bd0ec0d6dd2fc020192ba931c1a2bde71d762439a579b15",
+          "sha256": "bcf856fdab7f99a42c8e14a6902d5614ec2d3a50cdec1cde9392ec61d70b0baf",
+          "sha1": "8f24aa1f4527c4294e5647bce540dac071b68771",
+          "md5": "8fca5a51ae39539f35e16f3d809d3a11"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-streammanagement",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          },
+          "requestedCapabilities": [
+            {
+              "group": "org.igniterealtime.smack",
+              "name": "smack-core-test-fixtures",
+              "version": "4.4.8-jitsi-8"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-streammanagement-4.4.8-jitsi-8-test-fixtures.jar",
+          "url": "smack-streammanagement-4.4.8-jitsi-8-test-fixtures.jar",
+          "size": 261,
+          "sha512": "c3d78ee235e7f38f0bf5f5bbf4207d2e7d059a7e40b604ffe7fba8299b65e521348632b9aa62eaf2968bb550cdc65cd5a23a16a1d599d244972fd2d8b9238733",
+          "sha256": "3c808423f60871b841fc60e249f0f9ffa9fa511017eecfca0638c43bc2540016",
+          "sha1": "aecb4a7770143a05aa65847634ad4f9ad991d408",
+          "md5": "ca2b4871ef5ec6ab9a7aa3ae2ea69c31"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-streammanagement-test-fixtures",
+          "version": "4.4.8-jitsi-8"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-streammanagement",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          },
+          "requestedCapabilities": [
+            {
+              "group": "org.igniterealtime.smack",
+              "name": "smack-core-test-fixtures",
+              "version": "4.4.8-jitsi-8"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-streammanagement-4.4.8-jitsi-8-test-fixtures.jar",
+          "url": "smack-streammanagement-4.4.8-jitsi-8-test-fixtures.jar",
+          "size": 261,
+          "sha512": "c3d78ee235e7f38f0bf5f5bbf4207d2e7d059a7e40b604ffe7fba8299b65e521348632b9aa62eaf2968bb550cdc65cd5a23a16a1d599d244972fd2d8b9238733",
+          "sha256": "3c808423f60871b841fc60e249f0f9ffa9fa511017eecfca0638c43bc2540016",
+          "sha1": "aecb4a7770143a05aa65847634ad4f9ad991d408",
+          "md5": "ca2b4871ef5ec6ab9a7aa3ae2ea69c31"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-streammanagement-test-fixtures",
+          "version": "4.4.8-jitsi-8"
+        }
+      ]
+    }
+  ]
+}

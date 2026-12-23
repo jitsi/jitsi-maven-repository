@@ -3,8 +3,8 @@
   <groupId>org.igniterealtime.smack</groupId>
   <artifactId>smack-debug</artifactId>
   <versioning>
-    <latest>4.4.8-jitsi-7</latest>
-    <release>4.4.8-jitsi-7</release>
+    <latest>4.4.8-jitsi-8</latest>
+    <release>4.4.8-jitsi-8</release>
     <versions>
       <version>4.2.1-b3995a2</version>
       <version>4.2.2-b1c107f</version>
@@ -18,7 +18,8 @@
       <version>4.4.8-jitsi-5</version>
       <version>4.4.8-jitsi-6</version>
       <version>4.4.8-jitsi-7</version>
+      <version>4.4.8-jitsi-8</version>
     </versions>
-    <lastUpdated>20261216163902</lastUpdated>
+    <lastUpdated>20261223211430</lastUpdated>
   </versioning>
 </metadata>

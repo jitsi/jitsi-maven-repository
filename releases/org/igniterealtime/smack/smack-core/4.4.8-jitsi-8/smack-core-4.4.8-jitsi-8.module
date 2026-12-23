@@ -1,0 +1,351 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-core",
+    "version": "4.4.8-jitsi-8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "h7druudg45a2bpxzggbnupnmqu"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.jxmpp",
+          "module": "jxmpp-core",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          }
+        },
+        {
+          "group": "org.jxmpp",
+          "module": "jxmpp-jid",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          }
+        },
+        {
+          "group": "org.minidns",
+          "module": "minidns-core",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-core-4.4.8-jitsi-8.jar",
+          "url": "smack-core-4.4.8-jitsi-8.jar",
+          "size": 675746,
+          "sha512": "5b9ecbcd5f95fa973196fb53e552aa9527817cfda45b6574c11db8f4757d2ca460c841a74102e1cd28d99eb0adf43926464a15759017aec31daec4e9ecc64361",
+          "sha256": "e388d845b978ec0ec2803d971d39a5f322092af7f2f9f1407d8f0779ba704e71",
+          "sha1": "c1ac39a1094bd573c76d82aa23f04d2f0260eb59",
+          "md5": "6dc9fff52633cfd69f48ca4214ed1d7e"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.jxmpp",
+          "module": "jxmpp-core",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          }
+        },
+        {
+          "group": "org.jxmpp",
+          "module": "jxmpp-jid",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          }
+        },
+        {
+          "group": "org.minidns",
+          "module": "minidns-core",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-core-4.4.8-jitsi-8.jar",
+          "url": "smack-core-4.4.8-jitsi-8.jar",
+          "size": 675746,
+          "sha512": "5b9ecbcd5f95fa973196fb53e552aa9527817cfda45b6574c11db8f4757d2ca460c841a74102e1cd28d99eb0adf43926464a15759017aec31daec4e9ecc64361",
+          "sha256": "e388d845b978ec0ec2803d971d39a5f322092af7f2f9f1407d8f0779ba704e71",
+          "sha1": "c1ac39a1094bd573c76d82aa23f04d2f0260eb59",
+          "md5": "6dc9fff52633cfd69f48ca4214ed1d7e"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        },
+        {
+          "group": "org.jxmpp",
+          "module": "jxmpp-jid",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          },
+          "thirdPartyCompatibility": {
+            "artifactSelector": {
+              "name": "jxmpp-jid",
+              "type": "jar",
+              "extension": "jar",
+              "classifier": "tests"
+            }
+          }
+        },
+        {
+          "group": "org.xmlunit",
+          "module": "xmlunit-core",
+          "version": {
+            "requires": "2.6.2"
+          }
+        },
+        {
+          "group": "org.assertj",
+          "module": "assertj-core",
+          "version": {
+            "requires": "3.11.1"
+          }
+        },
+        {
+          "group": "org.xmlunit",
+          "module": "xmlunit-assertj",
+          "version": {
+            "requires": "2.6.2"
+          }
+        },
+        {
+          "group": "org.hamcrest",
+          "module": "hamcrest-library",
+          "version": {
+            "requires": "2.2"
+          }
+        },
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "28.2-jre"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-core-4.4.8-jitsi-8-test-fixtures.jar",
+          "url": "smack-core-4.4.8-jitsi-8-test-fixtures.jar",
+          "size": 27631,
+          "sha512": "f9009bf2f4c617904e7517dc97841bc7db3650aaf715997f62108b3c559bad7039afe8f8d80e6ba483d9304bb8228439f6f890f50ee4f32e5c27052676069f3e",
+          "sha256": "bb70faaf3143ee78a4bdbc49eb4d0df29c7b0bf53f49277c7dff09794703e11e",
+          "sha1": "35491daef6d35c112bfc903677d3bbd2347de4e1",
+          "md5": "8ffb77e97d2905599c2289318144a2ef"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-core-test-fixtures",
+          "version": "4.4.8-jitsi-8"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser-stax",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-xmlparser-xpp3",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.bouncycastle",
+          "module": "bcprov-jdk15on",
+          "version": {
+            "requires": "1.65"
+          }
+        },
+        {
+          "group": "org.apache.commons",
+          "module": "commons-lang3",
+          "version": {
+            "requires": "3.10"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        },
+        {
+          "group": "org.jxmpp",
+          "module": "jxmpp-jid",
+          "version": {
+            "requires": "[1.0.0, 1.0.999]"
+          },
+          "thirdPartyCompatibility": {
+            "artifactSelector": {
+              "name": "jxmpp-jid",
+              "type": "jar",
+              "extension": "jar",
+              "classifier": "tests"
+            }
+          }
+        },
+        {
+          "group": "org.xmlunit",
+          "module": "xmlunit-core",
+          "version": {
+            "requires": "2.6.2"
+          }
+        },
+        {
+          "group": "org.assertj",
+          "module": "assertj-core",
+          "version": {
+            "requires": "3.11.1"
+          }
+        },
+        {
+          "group": "org.xmlunit",
+          "module": "xmlunit-assertj",
+          "version": {
+            "requires": "2.6.2"
+          }
+        },
+        {
+          "group": "org.hamcrest",
+          "module": "hamcrest-library",
+          "version": {
+            "requires": "2.2"
+          }
+        },
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "28.2-jre"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-core-4.4.8-jitsi-8-test-fixtures.jar",
+          "url": "smack-core-4.4.8-jitsi-8-test-fixtures.jar",
+          "size": 27631,
+          "sha512": "f9009bf2f4c617904e7517dc97841bc7db3650aaf715997f62108b3c559bad7039afe8f8d80e6ba483d9304bb8228439f6f890f50ee4f32e5c27052676069f3e",
+          "sha256": "bb70faaf3143ee78a4bdbc49eb4d0df29c7b0bf53f49277c7dff09794703e11e",
+          "sha1": "35491daef6d35c112bfc903677d3bbd2347de4e1",
+          "md5": "8ffb77e97d2905599c2289318144a2ef"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-core-test-fixtures",
+          "version": "4.4.8-jitsi-8"
+        }
+      ]
+    }
+  ]
+}

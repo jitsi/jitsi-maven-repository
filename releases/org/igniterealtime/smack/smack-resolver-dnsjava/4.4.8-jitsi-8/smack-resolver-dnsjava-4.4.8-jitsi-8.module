@@ -1,0 +1,195 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-resolver-dnsjava",
+    "version": "4.4.8-jitsi-8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "h7druudg45a2bpxzggbnupnmqu"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "dnsjava",
+          "module": "dnsjava",
+          "version": {
+            "requires": "[3.0.0,3.0.9999]"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-resolver-dnsjava-4.4.8-jitsi-8.jar",
+          "url": "smack-resolver-dnsjava-4.4.8-jitsi-8.jar",
+          "size": 3416,
+          "sha512": "89efae0579c9045d50b469a642ff1e5fcadec205237814bdea3240558edd82c63db2b6ad7dba96ee7ec0933de489fe7ae12511a0f4915193efbfe6bcf35d9a4a",
+          "sha256": "20ed896d2e117261c3c9a9b85c64dab07081297e8e4f23e280d0c23cb95b464d",
+          "sha1": "bb22133946aa73cbcbe24259eb8b15d15fe2d7b0",
+          "md5": "8d2ba7a8bc9e0510a446b5c2f2412c0b"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "dnsjava",
+          "module": "dnsjava",
+          "version": {
+            "requires": "[3.0.0,3.0.9999]"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-resolver-dnsjava-4.4.8-jitsi-8.jar",
+          "url": "smack-resolver-dnsjava-4.4.8-jitsi-8.jar",
+          "size": 3416,
+          "sha512": "89efae0579c9045d50b469a642ff1e5fcadec205237814bdea3240558edd82c63db2b6ad7dba96ee7ec0933de489fe7ae12511a0f4915193efbfe6bcf35d9a4a",
+          "sha256": "20ed896d2e117261c3c9a9b85c64dab07081297e8e4f23e280d0c23cb95b464d",
+          "sha1": "bb22133946aa73cbcbe24259eb8b15d15fe2d7b0",
+          "md5": "8d2ba7a8bc9e0510a446b5c2f2412c0b"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-resolver-dnsjava",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-resolver-dnsjava-4.4.8-jitsi-8-test-fixtures.jar",
+          "url": "smack-resolver-dnsjava-4.4.8-jitsi-8-test-fixtures.jar",
+          "size": 261,
+          "sha512": "bab04d3ea8dc31268985da3b5a8832c63a2c8de1239d16d123c5aebb5e4fc6281ce5a3b56680fa3459a6a93ddc3513a9715e36eb6cd4cf7c2ebd8830aeb6ce87",
+          "sha256": "c68e11dec9fbb493c2c7c8ef198ba14d720271cb187008dae55a22a00886a74b",
+          "sha1": "a3af753d9cab9a577df46ad544302623b2495690",
+          "md5": "0ab74cb2d9389cca848a3f82f76869b8"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-resolver-dnsjava-test-fixtures",
+          "version": "4.4.8-jitsi-8"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-resolver-dnsjava",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-resolver-dnsjava-4.4.8-jitsi-8-test-fixtures.jar",
+          "url": "smack-resolver-dnsjava-4.4.8-jitsi-8-test-fixtures.jar",
+          "size": 261,
+          "sha512": "bab04d3ea8dc31268985da3b5a8832c63a2c8de1239d16d123c5aebb5e4fc6281ce5a3b56680fa3459a6a93ddc3513a9715e36eb6cd4cf7c2ebd8830aeb6ce87",
+          "sha256": "c68e11dec9fbb493c2c7c8ef198ba14d720271cb187008dae55a22a00886a74b",
+          "sha1": "a3af753d9cab9a577df46ad544302623b2495690",
+          "md5": "0ab74cb2d9389cca848a3f82f76869b8"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-resolver-dnsjava-test-fixtures",
+          "version": "4.4.8-jitsi-8"
+        }
+      ]
+    }
+  ]
+}

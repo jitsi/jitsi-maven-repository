@@ -1,0 +1,237 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.igniterealtime.smack",
+    "module": "smack-experimental",
+    "version": "4.4.8-jitsi-8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.7.1",
+      "buildId": "h7druudg45a2bpxzggbnupnmqu"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-extensions",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.hsluv",
+          "module": "hsluv",
+          "version": {
+            "requires": "0.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-experimental-4.4.8-jitsi-8.jar",
+          "url": "smack-experimental-4.4.8-jitsi-8.jar",
+          "size": 451202,
+          "sha512": "d6cb1c346d183dbfa4bb51a75c53f14ec86c40142bb53e8530f7a03a75bb306770bbbd0a47443e0b0d8ddcf6aabb4a46d14bb2896254fb1fb91f349d8b8ff6e4",
+          "sha256": "4742f4d5e614296de7dbcaa6bdb7fc35677c09200b5c75f645ac20f88661d36a",
+          "sha1": "cfcb089e6dd58c603a98b6a5710484625fa0270c",
+          "md5": "9cee6bcacc91be7634ffd7d08200031f"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-core",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-extensions",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.hsluv",
+          "module": "hsluv",
+          "version": {
+            "requires": "0.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-experimental-4.4.8-jitsi-8.jar",
+          "url": "smack-experimental-4.4.8-jitsi-8.jar",
+          "size": 451202,
+          "sha512": "d6cb1c346d183dbfa4bb51a75c53f14ec86c40142bb53e8530f7a03a75bb306770bbbd0a47443e0b0d8ddcf6aabb4a46d14bb2896254fb1fb91f349d8b8ff6e4",
+          "sha256": "4742f4d5e614296de7dbcaa6bdb7fc35677c09200b5c75f645ac20f88661d36a",
+          "sha1": "cfcb089e6dd58c603a98b6a5710484625fa0270c",
+          "md5": "9cee6bcacc91be7634ffd7d08200031f"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-experimental",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-extensions",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          },
+          "requestedCapabilities": [
+            {
+              "group": "org.igniterealtime.smack",
+              "name": "smack-extensions-test-fixtures",
+              "version": "4.4.8-jitsi-8"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-experimental-4.4.8-jitsi-8-test-fixtures.jar",
+          "url": "smack-experimental-4.4.8-jitsi-8-test-fixtures.jar",
+          "size": 261,
+          "sha512": "70fa464f6a1641370d74a4e3c9a7086afe640bbcaa3ad67c3578124c793ebf723383890308c746212856db9b9873b14a298295a36054d90f26d0f8ed61bd5b03",
+          "sha256": "7285505c56bc4ca842ac927856a838054d56f1838321b488da357d3b7c3efbbb",
+          "sha1": "d8b91a77b01b77c2cb1fa65167d910638bdeeb40",
+          "md5": "57bc708bc0e814c644a5938cc47e3c58"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-experimental-test-fixtures",
+          "version": "4.4.8-jitsi-8"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-experimental",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          }
+        },
+        {
+          "group": "org.junit.jupiter",
+          "module": "junit-jupiter-api",
+          "version": {
+            "requires": "5.7.1"
+          }
+        },
+        {
+          "group": "org.mockito",
+          "module": "mockito-core",
+          "version": {
+            "requires": "3.3.3"
+          }
+        },
+        {
+          "group": "org.igniterealtime.smack",
+          "module": "smack-extensions",
+          "version": {
+            "requires": "4.4.8-jitsi-8"
+          },
+          "requestedCapabilities": [
+            {
+              "group": "org.igniterealtime.smack",
+              "name": "smack-extensions-test-fixtures",
+              "version": "4.4.8-jitsi-8"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "smack-experimental-4.4.8-jitsi-8-test-fixtures.jar",
+          "url": "smack-experimental-4.4.8-jitsi-8-test-fixtures.jar",
+          "size": 261,
+          "sha512": "70fa464f6a1641370d74a4e3c9a7086afe640bbcaa3ad67c3578124c793ebf723383890308c746212856db9b9873b14a298295a36054d90f26d0f8ed61bd5b03",
+          "sha256": "7285505c56bc4ca842ac927856a838054d56f1838321b488da357d3b7c3efbbb",
+          "sha1": "d8b91a77b01b77c2cb1fa65167d910638bdeeb40",
+          "md5": "57bc708bc0e814c644a5938cc47e3c58"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "org.igniterealtime.smack",
+          "name": "smack-experimental-test-fixtures",
+          "version": "4.4.8-jitsi-8"
+        }
+      ]
+    }
+  ]
+}
