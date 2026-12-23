@@ -1,0 +1,218 @@
+name: Release the Smack fork
+
+# Build the head of the branch 4.4.8-jitsi of jitsi/Smack, sign it, and add it
+# to releases/org/igniterealtime/smack/. GitHub Actions is off in jitsi/Smack,
+# so the release runs here. Only a person starts it: change the file `version`
+# in jitsi/Smack first, then run this workflow.
+#
+# The fork is not on Maven Central: its version (4.4.8-jitsi-N) is not an
+# upstream Smack version.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SMACK_REPO: jitsi/Smack
+  SMACK_BRANCH: 4.4.8-jitsi
+  # The Gradle version of build.gradle. Gradle 7 removed the `classifier`
+  # property and the `uploadArchives` task that the build uses.
+  GRADLE_VERSION: 6.7.1
+  GRADLE_SHA256: 3239b5ed86c3838a37d983ac100573f64c1f3fd8e1eb6c89fa5f9529b5ec091d
+
+jobs:
+  # Runs the Gradle build, with its plugins from outside repositories. This job
+  # has the signing key, but not the key that can push to this repository.
+  build:
+    if: github.repository == 'jitsi/jitsi-maven-repository' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      publish: ${{ steps.version.outputs.publish }}
+      version: ${{ steps.version.outputs.version }}
+      sha: ${{ steps.version.outputs.sha }}
+    steps:
+      - name: Checkout jitsi/Smack
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.SMACK_REPO }}
+          ref: ${{ env.SMACK_BRANCH }}
+          # The build writes `git describe --tags` into the jar manifests.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read the version
+        id: version
+        run: |
+          set -euo pipefail
+          VERSION=$(tr -d '[:space:]' < version)
+          if [[ ! "$VERSION" =~ ^[0-9][0-9A-Za-z.+-]*$ || "$VERSION" == *-SNAPSHOT ]]; then
+            echo "::error::Not a release version: '$VERSION'"
+            exit 1
+          fi
+          SHA=$(git rev-parse HEAD)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "Smack $VERSION from $SMACK_REPO@$SHA" >> "$GITHUB_STEP_SUMMARY"
+          # A published version does not change, and a new build makes new files.
+          # So do not build a version that is here already.
+          POM=releases/org/igniterealtime/smack/smack-core/$VERSION/smack-core-$VERSION.pom
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/$POM?ref=master")
+          case "$CODE" in
+            200)
+              echo "::notice::Smack $VERSION is in this repository already. Change the version in $SMACK_REPO first."
+              echo "publish=false" >> "$GITHUB_OUTPUT"
+              ;;
+            404)
+              echo "publish=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "::error::Unexpected HTTP status $CODE for $POM"
+              exit 1
+              ;;
+          esac
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Set up JDK
+        if: steps.version.outputs.publish == 'true'
+        uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+        with:
+          distribution: temurin
+          java-version: 11
+
+      - name: Install Gradle, GraphViz and the Android platform
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -sSfLo gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"
+          echo "$GRADLE_SHA256  gradle.zip" | sha256sum -c -
+          unzip -q gradle.zip
+          echo "$RUNNER_TEMP/gradle-${GRADLE_VERSION}/bin" >> "$GITHUB_PATH"
+          # smack-java8-full makes a png of its state graph for the javadoc.
+          sudo apt-get update -q
+          sudo apt-get install -yq graphviz
+          # smack-android compiles against android.jar of API level 19.
+          # sdkmanager needs Java 17, so do not use the JDK 11 of the build.
+          JAVA_HOME="$JAVA_HOME_17_X64" \
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-19" > /dev/null
+          test -f "$ANDROID_HOME/platforms/android-19/android.jar"
+
+      - name: Build, test, sign and stage the release
+        if: steps.version.outputs.publish == 'true'
+        env:
+          GPG_KEY: ${{ secrets.GPG_KEY }}
+          GPG_PW: ${{ secrets.GPG_PW }}
+          STAGING: ${{ runner.temp }}/staging
+        run: |
+          set -euo pipefail
+          echo -e "$GPG_KEY" | gpg --batch --import
+          KEY_ID=$(gpg --list-secret-keys --with-colons | awk -F: '$1 == "sec" && !id { id = $5 } END { print id }')
+          if [ -z "$KEY_ID" ]; then echo "::error::No secret key in GPG_KEY"; exit 1; fi
+          # With signing.gnupg.keyName set, the signing plugin signs each
+          # published file with gpg. Gradle 6.7.1 does not read these properties
+          # from ORG_GRADLE_PROJECT_* variables (the names have dots), so put
+          # them in the gradle.properties of the user. It defaults to gpg2,
+          # which the runner does not have.
+          PROPS="$HOME/.gradle/gradle.properties"
+          mkdir -p "$HOME/.gradle"
+          trap 'rm -f "$PROPS"' EXIT
+          ( umask 077; printf 'signing.gnupg.keyName=%s\nsigning.gnupg.passphrase=%s\nsigning.gnupg.executable=gpg\n' \
+              "$KEY_ID" "$GPG_PW" > "$PROPS" )
+          gradle --no-daemon --console=plain \
+            -PuseSonatype=false \
+            -PcustomRepoUrl="file://$STAGING" \
+            check publish
+
+      - name: Check the staged files
+        if: steps.version.outputs.publish == 'true'
+        env:
+          STAGING: ${{ runner.temp }}/staging
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          cd "$STAGING"
+          FILES=$(find . -path "*/$VERSION/*" -type f \( -name '*.jar' -o -name '*.pom' -o -name '*.module' \))
+          if [ -z "$FILES" ]; then echo "::error::No release files in $STAGING"; exit 1; fi
+          BAD=0
+          while read -r f; do
+            for ext in asc md5 sha1; do
+              if [ ! -s "$f.$ext" ]; then echo "::error::Missing $f.$ext"; BAD=1; fi
+            done
+            if [ "$(sha1sum < "$f" | cut -d' ' -f1)" != "$(tr -d '[:space:]' < "$f.sha1")" ]; then
+              echo "::error::Wrong checksum in $f.sha1"; BAD=1
+            fi
+            gpg --batch --verify "$f.asc" "$f" 2> /dev/null || { echo "::error::Bad signature: $f.asc"; BAD=1; }
+          done <<< "$FILES"
+          if [ "$BAD" -ne 0 ]; then exit 1; fi
+          echo "$(echo "$FILES" | wc -l) files, each with .asc, .md5 and .sha1."
+
+      - name: Upload the staged release
+        if: steps.version.outputs.publish == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staging
+          path: ${{ runner.temp }}/staging
+          if-no-files-found: error
+          retention-days: 7
+
+  # Has the key that can push to this repository. Runs no code from jitsi/Smack,
+  # but the staged files come from a build that ran outside code.
+  publish:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the publish action
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /tools/
+            /.github/actions/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Download the staged release
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staging
+          path: ${{ runner.temp }}/staging
+
+      # The version output comes from a step that ran before the build.
+      # Publish only version folders of the Smack group with that version.
+      - name: Check the staged folders
+        env:
+          STAGING: ${{ runner.temp }}/staging
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          cd "$STAGING"
+          BAD=0
+          # Gradle also writes maven-metadata.xml of each artifact. publish.py
+          # does not copy it.
+          while read -r f; do
+            IFS=/ read -r -a p <<< "$f"
+            [ "${p[1]}/${p[2]}/${p[3]}" = org/igniterealtime/smack ] && [[ "${p[4]}" =~ ^smack-[a-z0-9-]+$ ]] || { echo "::error::Not a Smack artifact: $f"; BAD=1; continue; }
+            if [ "${#p[@]}" -eq 6 ] && [[ "${p[5]}" == maven-metadata.xml* ]]; then continue; fi
+            [ "${#p[@]}" -eq 7 ] && [ "${p[5]}" = "$VERSION" ] && [[ "${p[6]}" == "${p[4]}-$VERSION"[.-]* ]] || { echo "::error::Not a file of ${p[4]} $VERSION: $f"; BAD=1; }
+          done < <(find . -mindepth 1 ! -type d)
+          if [ -n "$(find . -mindepth 1 ! -type d ! -type f)" ]; then echo "::error::Not a regular file in $STAGING"; BAD=1; fi
+          if [ "$BAD" -ne 0 ]; then exit 1; fi
+          echo "$(find . -name '*.pom' | wc -l) version folders of Smack $VERSION."
+
+      # No Maven Central: the fork is only in this repository.
+      - name: Publish
+        uses: ./.github/actions/publish
+        with:
+          staging-dir: ${{ runner.temp }}/staging
+          client-id: ${{ vars.JMR_PUBLISH_CLIENT_ID }}
+          private-key: ${{ secrets.JMR_PUBLISH_PRIVATE_KEY }}
+          source-name: Smack
+          source: ${{ env.SMACK_REPO }}@${{ needs.build.outputs.sha }}

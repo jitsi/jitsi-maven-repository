@@ -105,4 +105,25 @@ in this repository before the publish action have no signatures, so they cannot 
 
 If the sync fails, the workflow opens an issue in this repository.
 
+The optional inputs `source-name` and `source` of the action set the name and the
+`<owner>/<repo>@<sha>` in the commit message. Use them when the workflow that calls the action is
+not in the repository of the source code.
+
+## The Smack fork
+
+GitHub Actions is off in jitsi/Smack. The workflow `release-smack.yml` of this repository makes the
+releases of the fork (`org.igniterealtime.smack`, versions `4.4.8-jitsi-N`). To make a release:
+
+1. In jitsi/Smack, change the file `version` on the branch `4.4.8-jitsi`, for example to
+   `4.4.8-jitsi-8`.
+2. Open **Actions > Release the Smack fork > Run workflow**, and start it on `master`.
+
+The workflow builds the head of `4.4.8-jitsi`, runs the tests, signs the files, and publishes them
+with the action. It does nothing if the version is in this repository already. The fork does not
+go to Maven Central. The publish job publishes only files under
+`org/igniterealtime/smack/<artifact>/<version>/`.
+
+The workflow needs access to the organization secrets `GPG_KEY`, `GPG_PW` and
+`JMR_PUBLISH_PRIVATE_KEY`, and to the organization variable `JMR_PUBLISH_CLIENT_ID`.
+
 Tests of the tools: `python3 -m unittest discover -s tools -p 'test_*.py'`.
